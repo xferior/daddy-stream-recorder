@@ -1,0 +1,46 @@
+# daddy-stream-recorder configuration
+# Copy to config.yaml. Env vars override: BASE_URL, CDP_HOST, SOCKS5,
+# PROXY_PORT, PUBLIC_URL, MAX_BANDWIDTH, RECORD_DIR, CONFIG_FILE.
+
+base_url: https://thedaddy.li
+
+# Browser used to solve Cloudflare Turnstile.
+#   ""                       -> local headless chromium (playwright install)
+#   "http://cloakbrowser:9222" -> cloakbrowser sidecar (more stealth)
+cdp_host: ""
+
+proxy_host: "0.0.0.0"
+proxy_port: 8787
+# URL embedded in generated playlists; must be reachable by ffmpeg.
+public_url: "http://127.0.0.1:8787"
+proxy_segments: true
+
+# Variant selection from master playlists: highest bandwidth <= this value.
+# 0 = source quality. 3500000 (~3.5 Mbps) ≈ 4.5 GB per 3h game.
+max_bandwidth: 3500000
+
+record_dir: ./recordings
+pre_roll_seconds: 600
+post_roll_seconds: 900
+default_game_seconds: 13200   # 3h40m broadcast window
+ffmpeg: ffmpeg
+
+# Auto-record rules: case-insensitive substring match on "category | title".
+watch_rules:
+  - "am. football"        # all NFL events
+  # - "seahawks"          # or specific teams
+  # - "cowboys vs"
+
+poll_seconds: 300
+
+# Re-encode finished recordings to x265 (source streams have no lower
+# variants to pick). crf 26 + fast ≈ 1-2 GB per 3h40m game.
+transcode: false
+transcode_crf: 26
+transcode_preset: fast
+transcode_delete_source: true
+
+# Post-recording ad detection: writes <file>.edl (mpv/Kodi auto-skip).
+# ad_cut: additionally writes a ".adfree" copy with pods removed.
+ad_detect: true
+ad_cut: false

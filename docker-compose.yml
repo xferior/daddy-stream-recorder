@@ -1,0 +1,22 @@
+services:
+  recorder:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./recordings:/recordings
+    ports:
+      - "8787:8787"
+    depends_on:
+      - cloakbrowser
+    restart: unless-stopped
+
+  # Stealth chromium used only to satisfy Cloudflare Turnstile when minting
+  # playlist tokens. Connect over CDP via CDP_HOST.
+  cloakbrowser:
+    image: docker.io/cloakhq/cloakbrowser:0.5.11
+    command: cloakserve
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges=true

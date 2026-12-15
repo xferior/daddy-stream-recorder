@@ -1,0 +1,17 @@
+# local config / secrets
+config.yaml
+.env
+
+# runtime artifacts
+recordings/
+*.ts
+*.edl
+*.adfree.*
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# misc
+.DS_Store
